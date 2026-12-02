@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 2 – Banking & Financial Systems</title>
+</head>
+
+<body>
+
+    <script>
+        // 7. ATM Withdrawal System
+        let accBalance = 120000;
+        let withdrawal = 50000;
+        let accStatus = "Active";
+        let withdrawalLimit = 50000;
+
+        console.log("")
+        console.log("7. ATM Withdrawal System")
+        console.log("=========================================")
+        console.log("")
+
+        console.log("Account Balance    : Rs. " + accBalance);
+        console.log("Withdrawal         : Rs. " + withdrawal);
+        console.log("Withdrawal Limit   : Rs. " + withdrawalLimit);
+        console.log("Status             : " + accStatus);
+
+
+        if (accStatus == "Active") {
+            if (withdrawal > 0 && withdrawal <= withdrawalLimit) {
+                if (withdrawal <= accBalance) {
+                    accBalance = accBalance - withdrawal;
+
+                    if (accBalance < 1000) {
+                        console.log("Your balance is Rs. " + accBalance + "  Please deposit");
+                    }
+                    else {
+                        console.log("Transaction is Successfully done. Your current Balanace is " + accBalance);
+                    }
+                }
+                else {
+                    console.log("Your balance is insufficient for the transaction");
+
+                }
+            }
+            else {
+                console.log("Withdrawal amount should be more than 0 and within the withdrawal limit Rs. " + withdrawalLimit);
+            }
+        }
+        else {
+            console.log("Account is Inactive")
+        }
+
+        // 8. Loan Eligibility System
+
+        let loanAge = 30;
+        let monthlySalary = 300000;
+        let requestedLoanAmount = 200000;
+        let monthlyPaymentPercentage = 0.4;
+        let existingLoanPayment = 30000;
+        let maxAllowedExistingPayment = monthlySalary * monthlyPaymentPercentage;
+        let isExisitingMonthlyPaymentMore = false;
+
+        if (existingLoanPayment > maxAllowedExistingPayment) {
+            isExisitingMonthlyPaymentMore = true;
+        }
+        else {
+            isExisitingMonthlyPaymentMore = false;
+        }
+
+        console.log("");
+        console.log("8. Loan Eligibility System");
+        console.log("=========================================");
+        console.log("Age                 : " + loanAge);
+        console.log("Monthly Salary      : Rs. " + monthlySalary);
+        console.log("Existing Payment    : Rs. " + existingLoanPayment);
+        console.log("Requested Loan      : Rs. " + requestedLoanAmount);
+        console.log("-----------------------------------------");
+
+        if (loanAge >= 20 && loanAge <= 60) {
+            if (monthlySalary >= 50000) {
+                if (isExisitingMonthlyPaymentMore) {
+                    console.log("Rejected : Your existing monthly payments exceed 40% of salary");
+
+                }
+                else {
+                    if (monthlySalary > 150000) {
+                        console.log("Premium");
+                        console.log("Loan request accepted");
+                    }
+                    else if (monthlySalary > 75000) {
+                        console.log("Standard");
+                        console.log("Loan request accepted");
+
+                    }
+                    else {
+                        console.log("Basic");
+                        console.log("Loan request accepted");
+
+                    }
+                }
+            }
+            else {
+                console.log("Rejected : Salary must be at least LKR 50,000");
+            }
+        }
+        else {
+            console.log("Rejected :  Age must be 21 - 60 ");
+        }
+
+        // 9. Electricity Bill Calculator
+
+
+        let units = 1190;
+        let billAmount = 0;
+        let surcharge = 0;
+        let finalBill = 0;
+
+        console.log("");
+        console.log("9. Electricity Bill Calculator");
+        console.log("=========================================");
+
+        if (units < 0) {
+            console.log("Status              : Rejected, Units cannot be negative.");
+        }
+        else {
+            if (units <= 30) {
+                billAmount = units * 8;
+            }
+            else {
+                if (units <= 60) {
+                    // next 30units from 30units => 10rs
+                    billAmount = (30 * 8) + ((units - 30) * 10);
+                }
+                else {
+                    if (units <= 100) {
+                        //1st 30 => rs 8; next 30 => rs.10 ; following 40 => rs 16;
+                        billAmount = (30 * 8) + (30 * 10) + ((units - 60) * 16);
+                    }
+                    else {
+                        // units above 100 => rs25
+                        billAmount = (30 * 8) + (30 * 10) + (40 * 16) + ((units - 100) * 25);
+                    }
+                }
+            }
+
+            //10% surcharge
+            if (units > 100) {
+                surcharge = billAmount * 0.10;
+                finalBill = billAmount + surcharge;
+            }
+            else {
+                surcharge = 0;
+                finalBill = billAmount;
+            }
+
+            console.log("Units                  : " + units);
+            console.log("Bill Amount            : Rs. " + billAmount.toFixed(2));
+            if (units > 100) {
+                console.log("Surcharge          : Rs. " + surcharge.toFixed(2));
+            }
+            console.log("Final Bill             : Rs. " + finalBill.toFixed(2));
+
+            if (finalBill > 5000) {
+                console.log("Warning            : High Electricity Usage");
+            } 
+        }
+        console.log("-----------------------------------------");
+
+
+
+        // 10. Shopping Discount System
+
+        let purchaseAmount = 210000;
+        let customerType = "Premium";
+        let membershipStatus = "Active";
+
+        let discountRate = 0;
+        let purchaseDiscount = 0;
+        let membershipDiscount = 0;
+        let totalAfterDiscount = 0;
+        let totalBeforMembershipDiscount = 0;
+
+
+        if (purchaseAmount > 50000) {
+            discountRate = 0.15;
+            purchaseDiscount = purchaseAmount * discountRate;
+            totalBeforMembershipDiscount = purchaseAmount - purchaseDiscount;
+
+        }
+        else {
+            if (purchaseAmount > 25000) {
+                discountRate = 0.10;
+                purchaseDiscount = purchaseAmount * discountRate;
+                totalBeforMembershipDiscount = purchaseAmount - purchaseDiscount;
+
+            }
+            else {
+                if (purchaseAmount > 10000) {
+                    discountRate = 0.05;
+                    purchaseDiscount = purchaseAmount * discountRate;
+                    totalBeforMembershipDiscount = purchaseAmount - purchaseDiscount;
+
+                }
+                else {
+                    discountRate = 0.0;
+                    totalBeforMembershipDiscount = purchaseAmount;
+
+                }
+            }
+        }
+
+        // purchaseDiscount = purchaseAmount * discountRate;
+        totalBeforMembershipDiscount = purchaseAmount - purchaseDiscount;
+
+        // customer type premium
+        if (customerType == "Premium" && membershipStatus == "Active") {
+            membershipDiscount = totalBeforMembershipDiscount * 0.05;
+            totalAfterDiscount = totalBeforMembershipDiscount - membershipDiscount;
+        }
+        else {
+            totalAfterDiscount = totalBeforMembershipDiscount;
+        }
+
+
+        console.log("");
+        console.log("10. Shopping Discount System");
+        console.log("=========================================");
+        console.log("Purchase Amount       : Rs. " + purchaseAmount.toFixed(2));
+        console.log("Customer Type         : " + customerType);
+        console.log("Membership Status     : " + membershipStatus);
+        console.log("Purchase Discount     : Rs. " + purchaseDiscount.toFixed(2));
+        console.log("Membership Discount   : Rs. " + membershipDiscount.toFixed(2));
+        console.log("Total after Discount  : Rs. " + totalAfterDiscount.toFixed(2));
+        console.log("-----------------------------------------");
+
+        // 11. Bank Interest Calculator
+
+        let balanceAmount = 100000;
+        let depositAmount = 50000;
+        let accType = "Fixed";
+        let depositPeriod = 22;
+        let interestPercentage = 0;
+        let interestAmount = 0;
+        let finalBalanceAmount = 0;
+
+        console.log("");
+        console.log("11. Bank Interest Calculator");
+        console.log("=========================================");
+
+
+        if (depositAmount >= 10000) {
+            if (accType == "Savings") {
+                interestPercentage = 0.05;
+                interestAmount = (balanceAmount + depositAmount) * interestPercentage;
+                finalBalanceAmount = balanceAmount + depositAmount + interestAmount;
+
+                console.log("Account Type      : " + accType);
+                console.log("Deposit Amount    : Rs. " + depositAmount);
+                console.log("Interest          : Rs. " + interestAmount.toFixed(2));
+                console.log("Final Balance     : Rs. " + finalBalanceAmount.toFixed(2));
+            }
+            else {
+                if (accType === "Fixed") {
+                    if (depositPeriod >= 24) {
+                        interestPercentage = 0.10;
+                    }
+                    else {
+                        if (depositPeriod >= 12) {
+                            interestPercentage = 0.08;
+                        }
+                        else {
+                            if (depositPeriod >= 6) {
+                                interestPercentage = 0.07;
+                            }
+                            else {
+                                interestPercentage = 0.0;
+                            }
+                        }
+                    }
+
+                    if (interestPercentage > 0) {
+                        interestAmount = (balanceAmount + depositAmount) * interestPercentage * (depositPeriod / 12);
+                        finalBalance = balanceAmount + depositAmount + interestAmount;
+
+                        console.log("Account Type      : " + accType);
+                        console.log("Deposit Period    : " + depositPeriod + " months");
+                        console.log("Deposit Amount    : Rs. " + depositAmount);
+                        console.log("Interest Rate     : " + (interestPercentage * 100) + "%");
+                        console.log("Interest Earned   : Rs. " + interestAmount.toFixed(2));
+                        console.log("Final Balance     : Rs. " + finalBalance.toFixed(2));
+                    }
+                    else {
+                        console.log("Status            : Rejected, Fixed deposit period must be at least 6 months");
+                    }
+                }
+                else {
+                    console.log("Status            : Rejected, Invalid account type");
+                }
+            }
+        }
+        else {
+            console.log("Status            : Minimum Deposit should be Rs. 10,000.00");
+        }
+        console.log("-----------------------------------------");
+
+
+        // 12. Employee Salary & Tax Calculator
+
+        let basicSalary = 320000;
+        let overTimeHours = 14;
+        let employeeCategory = "Permanent";
+        let overTimeRatePerHour = 500;
+        let overTimePayment = 0;
+        let allowance = 0;
+        let grossSalary = 0;
+        let taxPercentage = 0;
+        let taxAmount = 0;
+        let finalSalary = 0;
+
+        console.log("");
+        console.log("12. Employee Salary & Tax Calculator");
+        console.log("=========================================");
+
+        if (employeeCategory === "Permanent") {
+            //  Overtime Payment
+            if (overTimeHours > 0) {
+                overTimePayment = overTimeHours * overTimeRatePerHour;
+            } else {
+                overTimePayment = 0;
+            }
+
+            // Allowance
+            if (basicSalary > 100000) {
+                allowance = basicSalary * 0.20;
+            } else {
+                allowance = 0;
+            }
+
+            // Gross Salary 
+            grossSalary = basicSalary + overTimePayment + allowance;
+
+            //Tax 
+            if (grossSalary > 200000) {
+                taxPercentage = 0.10;
+                taxAmount = grossSalary * taxPercentage;
+            } else {
+                taxPercentage = 0;
+                taxAmount = 0;
+            }
+
+            // finalSalary
+            finalSalary = grossSalary - taxAmount;
+
+            console.log("Basic Salary        : Rs. " + basicSalary);
+            console.log("Overtime Hours      : " + overTimeHours);
+            console.log("Overtime Payment    : Rs. " + overTimePayment);
+            console.log("Allowance           : Rs. " + allowance);
+            console.log("Gross Salary        : Rs. " + grossSalary);
+            console.log("Tax Amount          : Rs. " + taxAmount);
+            console.log("-----------------------------------------");
+            console.log("Net Final Salary    : Rs. " + finalSalary);
+        }
+        else {
+            console.log("Employee Category   : " + employeeCategory);
+            console.log("Status              : Only Permanent employees get allowances and overtime payment.");
+        }
+        console.log("-----------------------------------------");
+    </script>
+</body>
+
+</html>
