@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 1 – Student Management System</title>
+</head>
+
+<body>
+    <script>
+        //1 . Student Examination Result
+
+        let maths = 89;
+        let english = 92;
+        let ict = 86;
+        let total = maths + english + ict;
+        let avg = total / 3;
+
+        console.log("")
+        console.log("1. Student Examination Result")
+        console.log("=========================================")
+        console.log("")
+        console.log("Subject     Marks");
+        console.log("Maths     : " + maths);
+        console.log("English   : " + english);
+        console.log("ICT       : " + ict);
+        console.log("Total     : " + total);
+        console.log("Average   : " + avg);
+
+        if (maths < 35 || english < 35 || ict < 35) {
+            console.log("You are failed since, Your Marks is below 35")
+        }
+        else {
+            if (avg >= 75) {
+                if (maths >= 90 && english >= 90 && ict >= 90) {
+                    console.log("Excellent Performance");
+                }
+                console.log("Status : Distinction");
+            }
+            else if (avg >= 65) {
+                console.log("Status : Credit");
+
+            }
+            else if (avg >= 50) {
+                console.log("Status : Pass");
+
+            }
+            else {
+                console.log("Status : Fail");
+            }
+
+        }
+
+        // University Admission Eligibility
+
+        let age = 22;
+        let mathematics = 89;
+        let englishLanguage = 92;
+        let science = 86;
+        let uniAverage = (mathematics + englishLanguage + science) / 3;
+
+        console.log("")
+        console.log("2. University Admission Eligibility")
+        console.log("=========================================")
+        console.log("")
+        console.log("Subject     Marks");
+        console.log("Maths     : " + mathematics);
+        console.log("English   : " + englishLanguage);
+        console.log("Science   : " + science);
+        console.log("Average   : " + uniAverage);
+
+        if (age >= 18) {
+            if (mathematics >= 60) {
+                if (englishLanguage >= 50) {
+                    if (science >= 50) {
+                        if (uniAverage > 80) {
+                            console.log("Scholarship eligible");
+                        }
+                        else if (uniAverage > 65) {
+                            console.log("Direct Admission");
+                        }
+                        else {
+                            console.log("Normal Admission");
+                        }
+                    }
+                    else {
+                        console.log("Science mark should be 50 or above");
+
+                    }
+                }
+                else {
+                    console.log("English mark should be 50 or above");
+                }
+            }
+            else {
+                console.log("Mathematics mark should be 60 or above");
+            }
+
+        }
+        else {
+            console.log("Age must be 18 or above")
+
+        }
+
+
+        //3.  Student Attendance System
+
+        let totalWorkingDays = 120;
+        let attendedDays = 112;
+        let assignmentCompletionPercentage = 92;
+        let attendancePercentage = attendedDays / totalWorkingDays * 100;
+
+        console.log("")
+        console.log("3. Student Attendance System")
+        console.log("=========================================")
+        console.log("")
+
+        console.log("Total Working Days          : " + totalWorkingDays);
+        console.log("Attended Days               : " + attendedDays);
+        console.log("Assignment completion %     : " + assignmentCompletionPercentage);
+        console.log("Attendance %                : " + attendancePercentage);
+
+        if (assignmentCompletionPercentage >= 80) {
+            if (attendancePercentage >= 90) {
+                console.log("Excellent");
+            }
+            else if (attendancePercentage >= 75) {
+                console.log("Eligible for Examination")
+            }
+            else if (attendancePercentage >= 60) {
+                console.log("Warning")
+            }
+            else {
+                console.log("Not Eligible")
+            }
+        }
+        else {
+            console.log("Assignment Completion should be 80% or above")
+        }
+
+
+        // 4. Student Scholarship System
+
+        console.log("")
+        console.log("4. Student Scholarship System")
+        console.log("=========================================")
+        console.log("")
+
+
+        let mathsMarks = 92;
+        let englishMarks = 99;
+        let scienceMarks = 96;
+        let avgForScholarship = (mathsMarks + englishMarks + scienceMarks) / 3;
+        let monthlyIncome = 100000;
+
+        console.log("Subject     Marks");
+        console.log("Maths     : " + mathsMarks);
+        console.log("English   : " + englishMarks);
+        console.log("Science   : " + scienceMarks);
+        console.log("Average   : " + avgForScholarship);
+
+        if (avgForScholarship >= 85 && monthlyIncome < 100000) {
+            console.log("100% Scholarship eligible");
+        }
+        else if (avgForScholarship >= 75 && monthlyIncome < 150000) {
+            console.log("50% Scholarship eligible");
+        }
+        else {
+            console.log("You are not eligible");
+        }
+
+
+        // 5. ourse Selection System
+
+        let acceptAge = 25;
+        let qualification = "Degree";
+        let hasExperience = true;
+        let budget = 45000;
+
+        let experience = "";
+
+
+        if (hasExperience) {
+            experience = "Yes";
+        }
+        else {
+            experience = "No";
+        }
+
+        console.log("");
+        console.log("5. Course Selection System");
+        console.log("=========================================");
+        console.log("Age             : " + acceptAge);
+        console.log("Qualification   : " + qualification);
+        console.log("Experience      : " + experience);
+        console.log("Budget          : Rs. " + budget);
+        console.log("-----------------------------------------");
+
+        let selectedCourse = null;
+        let courseFee;
+
+        if (acceptAge < 16) {
+            console.log("Status          : Rejected, Minimum age requirement is 16");
+        }
+        else {
+            if (qualification == "A/L" || qualification == "Diploma" || qualification == "HND" || qualification == "Degree") {
+                if (hasExperience) {
+                    selectedCourse = "Advanced Programming";
+                    courseFee = 30000;
+                } else {
+                    selectedCourse = "Beginner Programming";
+                    courseFee = 20000;
+                }
+            }
+            else {
+                if (qualification == "O/L") {
+                    if (acceptAge >= 18) {
+                        selectedCourse = "Basic Programming";
+                        courseFee = 15000;
+                    } else {
+                        console.log("Status          : Rejected, O/L applicants must be 18 or above");
+                    }
+                }
+                else {
+                    console.log("Status          : Rejected since the requirements are not fulfilled");
+                }
+            }
+
+            // Budget check 
+            if (selectedCourse != null) {
+                if (budget >= courseFee) {
+                    console.log("Selected Course : " + selectedCourse);
+                    console.log("Course Fee      : Rs. " + courseFee);
+                    console.log("Status          : Enrolled Successfully");
+                }
+                else {
+                    console.log("Selected Course : " + selectedCourse);
+                    console.log("Course Fee      : Rs. " + courseFee);
+                    console.log("Status          : Rejected, Budget is insufficient");
+                }
+            }
+        }
+
+
+        // 6. . Student Ranking System
+
+        let mark1 = 85;
+        let mark2 = 85;
+        let mark3 = 78;
+
+        let highest;
+        let lowest;
+        let isTie = false;
+
+        // highest
+        if (mark1 >= mark2) {
+            if (mark1 >= mark3) {
+                highest = mark1;
+            }
+            else {
+                highest = mark3;
+            }
+        }
+        else {
+            if (mark2 >= mark3) {
+                highest = mark2;
+            }
+            else {
+                highest = mark3;
+            }
+        }
+
+        // Lowest
+        if (mark1 <= mark2) {
+            if (mark1 <= mark3) {
+                lowest = mark1;
+            }
+            else {
+                lowest = mark3;
+            }
+        }
+        else {
+            if (mark2 <= mark3) {
+                lowest = mark2;
+            }
+            else {
+                lowest = mark3;
+            }
+        }
+
+        // tie
+        if (mark1 == mark2) {
+            isTie = true;
+            tieStatus = "Std 1 & Std 2 have equal Marks";
+        }
+        else {
+            if (mark2 == mark3) {
+                isTie = true;
+                tieStatus = "Std 2 & Std 3 have equal Marks";
+            }
+
+            else {
+                if (mark1 == mark3) {
+                    isTie = true;
+                    tieStatus = "Std 1 & Std 3 have equal Marks";
+                }
+            }
+        }
+
+
+        let totalMarks = mark1 + mark2 + mark3;
+        let classAverage = totalMarks / 3;
+
+        //  Results
+        console.log("");
+        console.log("Student Marks Analysis");
+        console.log("=========================================");
+        console.log("Student 1 Mark : " + mark1);
+        console.log("Student 2 Mark : " + mark2);
+        console.log("Student 3 Mark : " + mark3);
+        console.log("-----------------------------------------");
+        console.log("Highest Mark   : " + highest);
+        console.log("Lowest Mark    : " + lowest);
+        console.log("Class Average  : " + classAverage);
+
+        if (isTie) {
+            console.log("Result Notice  : Tie detected! " + tieStatus);
+        } else {
+            console.log("Result Notice  : No tie detected.");
+        }
+
+        // class status
+        if (highest > 90) {
+            console.log("Performance Status    : Outstanding Class Performance");
+        } else {
+            if (classAverage < 40) {
+                console.log("Performance Status   : Class Needs Improvement");
+            } else {
+                console.log("Performance Status    : Good Performance");
+            }
+        }
+    </script>
+</body>
+
+</html>
