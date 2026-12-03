@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 3 – E-commerce & Business Systems</title>
+</head>
+
+<body>
+
+    <script>
+        // 13. E-commerce Order Management
+
+        let productName = "Wall Light";
+        let productPrice = 2000;
+        let productQty = 5;
+        let customerMembership = "Premium";
+        let deliveryLocation = "Colombo";
+        let deliveryCharge = 0;
+
+        let subTotal = productPrice * productQty;
+        let totalBeforeDiscount = 0;
+        let discount = 0;
+        let discountAmount = 0;
+        let finalTotal = 0;
+        let approval = null;
+
+        console.log("");
+        console.log("13. E-commerce Order Management");
+        console.log("=========================================");
+        console.log("Product Name      : " + productName);
+        console.log("Product Price     : Rs. " + productPrice.toFixed(2));
+        console.log("Quantity          :     " + productQty);
+        console.log("Subtotal          : Rs. " + subTotal.toFixed(2));
+
+        if (productQty < 0) {
+            console.log("Invalid Quantity");
+        }
+        else {
+            if (subTotal > 20000) {
+                deliveryCharge = 0;
+            }
+            else {
+                deliveryCharge = 500;
+            }
+
+            totalBeforeDiscount = subTotal + deliveryCharge;
+
+            if (customerMembership === "Premium") {
+                discount = 0.1;
+                discountAmount = totalBeforeDiscount * discount;
+                finalTotal = totalBeforeDiscount + discountAmount;
+            }
+            else {
+                discount = 0;
+                discountAmount = 0;
+                finalTotal = totalBeforeDiscount;
+            }
+
+            if (finalTotal > 50000) {
+                approval = "Require Manager Approval";
+            }
+            else{
+                approval = "Can proceed without approval";
+            }
+        }
+
+        console.log("Delivery Chanrge      : Rs. " + deliveryCharge.toFixed(2));
+        console.log("Discount              : Rs. " + discount + "%");
+        console.log("Discount Amount       : Rs. " + discountAmount.toFixed(2));
+        console.log("-----------------------------------------");
+        console.log("Final Bill            : Rs. " + finalTotal.toFixed(2));
+        console.log("Required / not required :  " + approval);
+
+
+        // 14. Product Stock Management
+
+        let stockName = "Wall Light";
+        let availableStock = 30;
+        let requestedQty = 17;
+        let stockPrice = 15000;
+
+        let orderValue = requestedQty * stockPrice;
+        let remainingStock = 0;
+
+        console.log("");
+        console.log("14. Product Stock Management");
+        console.log("=========================================");
+        console.log("Product Name      : " + stockName);
+        console.log("Price             : Rs. " + stockPrice.toFixed(2));
+        console.log("Quantity          :     " + availableStock);
+        console.log("Requested         :     " + requestedQty);
+        console.log("Total             : Rs. " + orderValue.toFixed(2));
+
+
+        if (availableStock == 0) {
+            console.log(" Out of Stock");
+        }
+        else {
+            if (requestedQty > availableStock) {
+                console.log(" Reject    : Stock is not enough");
+            }
+            else {
+                remainingStock = availableStock - requestedQty;
+                if (remainingStock < 5) {
+                    console.log("Low Stock ALert");
+                }
+
+                if (orderValue > 100000) {
+                    console.log("Require Manager Approval");
+                }
+            }
+
+        }
+
+
+        // 15. Employee Bonus Calculator
+
+        let basicSalary = 100000;
+        let yearsOfService = 16;
+        let performanceRate = 5;
+        let attendancePercentage = 96;
+        let serviceBonusRate = 0;
+        let ratingBonusRate = 0;
+        let specialBonusRate = 0;
+        let totalBonusRate = 0;
+        let totalBonusAmount = 0;
+        let finalSalary = 0;
+
+        console.log("");
+        console.log("15. Employee Bonus & Salary Calculator");
+        console.log("=========================================");
+
+        if (attendancePercentage < 80) {
+            console.log("Reject          : No Bonus for Attendance below 80%");
+            totalBonusAmount = 0;
+            finalSalary = basicSalary;
+        }
+        else {
+            // Years of Service
+            if (yearsOfService > 10) {
+                serviceBonusRate = 0.20;
+            }
+            else {
+                if (yearsOfService > 5) {
+                    serviceBonusRate = 0.10;
+                }
+                else {
+                    serviceBonusRate = 0.0;
+                }
+            }
+
+            // Performance Bonus 
+            if (performanceRate === 5) {
+                ratingBonusRate = 0.10;
+            }
+            else {
+                ratingBonusRate = 0.0;
+            }
+
+            // Special bonus
+            if (attendancePercentage > 95) {
+                if (performanceRate === 5) {
+                    specialBonusRate = 0.05;
+                }
+                else {
+                    specialBonusRate = 0.0;
+                }
+            }
+            else {
+                specialBonusRate = 0.0;
+            }
+
+            // final salary
+            totalBonusRate = serviceBonusRate + ratingBonusRate + specialBonusRate;
+            totalBonusAmount = basicSalary * totalBonusRate;
+            finalSalary = basicSalary + totalBonusAmount;
+
+            console.log("Basic Salary    : Rs. " + basicSalary);
+            console.log("Years of Service: " + yearsOfService);
+            console.log("Performance     : " + performanceRate);
+            console.log("Attendance      : " + attendancePercentage + "%");
+            console.log("-----------------------------------------");
+            console.log("Service Bonus   : " + (serviceBonusRate * 100) + "%");
+            console.log("Performance     : " + (ratingBonusRate * 100) + "%");
+            console.log("Special Bonus   : " + (specialBonusRate * 100) + "%");
+            console.log("Total Bonus Amt : Rs. " + totalBonusAmount);
+            console.log("Final Salary    : Rs. " + finalSalary);
+        }
+        console.log("-----------------------------------------");
+
+
+        // 16. Restaurant Billing System
+        let foodBill = 5200;
+        let customerType = "VIP";
+        let paymentMethod = "Card";
+        let noOfCustomer = 6;
+        let billDiscount = 0;
+        let vipDiscount = 0;
+        let serviceCardCharge = 0;
+        let groupDiscount = 0;
+        let totalBillBonus = 0;
+        let billBeforeServiceCharge = 0;
+        let finalBill = 0;
+
+
+        if (foodBill > 10000) {
+            billDiscount = 0.1;
+        }
+        else if (foodBill > 5000) {
+            billDiscount = 0.05;
+        }
+
+        if (customerType === "VIP") {
+            vipDiscount = 0.05;
+        }
+        else {
+            vipDiscount = 0;
+        }
+
+        if (paymentMethod === "Card") {
+            serviceCardCharge = 0.02;
+        }
+        else {
+            serviceCardCharge = 0;
+        }
+        if (noOfCustomer > 5) {
+            groupDiscount = 0.05;
+        }
+        else {
+            groupDiscount = 0;
+        }
+
+        totalBillBonus = billDiscount + vipDiscount + groupDiscount;
+        billBeforeServiceCharge = foodBill - (foodBill * totalBillBonus);
+        finalBill = billBeforeServiceCharge + (billBeforeServiceCharge * serviceCardCharge)
+
+
+        console.log("");
+        console.log("16. Restaurant Billing System");
+        console.log("=========================================");
+
+
+        console.log("Bill Amount     : Rs. " + foodBill);
+        console.log("Bill Discount   : " + (billDiscount * 100) + "%");
+        console.log("VIP Discount    : " + (vipDiscount * 100) + "%");
+        console.log("Group Discount  : " + (groupDiscount * 100) + "%");
+
+        console.log("-----------------------------------------");
+        console.log("Service Charge   : " + (serviceCardCharge * 100) + "%");
+        console.log("-----------------------------------------");
+
+        console.log("Final Bill    : Rs. " + finalBill);
+
+        // 17. Vehicle Rental System
+
+        let vehicleType = "Car";
+        let rentalDays = 8;
+        let customerAge = 25;
+        let drivingLicenseStatus = "Valid";
+        let vehicleRate = 0;
+        let rentalAmount = 0;
+        let rentalDiscount = 0;
+        let rentalDiscountAMount = 0;
+        let totalRent = 0;
+
+
+        console.log("");
+        console.log(" 17. Vehicle Rental System");
+        console.log("=========================================");
+
+
+        if (customerAge >= 21 && drivingLicenseStatus === "Valid") {
+
+            if (vehicleType === "Bike") {
+                vehicleRate = 2000;
+            }
+            else if (vehicleType === "Car") {
+                vehicleRate = 5000;
+            }
+            else if (vehicleType === "Van") {
+                vehicleRate = 8000;
+            }
+            else {
+                vehicleRate = 0;
+            }
+
+            // discount
+
+            if (rentalDays > 15) {
+                rentalDiscount = 0.2;
+            }
+            else if (rentalDays > 7) {
+                rentalDiscount = 0.1;
+            }
+
+            rentalAmount = rentalDays * vehicleRate;
+            rentalDiscountAMount = rentalAmount * rentalDiscount;
+            totalRent = rentalAmount - rentalDiscountAMount;
+
+
+            console.log("Vehicle Type             : " + vehicleType);
+            console.log("Vehicle Rate per day    : " + vehicleRate );
+            console.log("Rental Days              : " + rentalDays + "Days");
+            console.log("Rental Discount          : " + (rentalDiscount * 100) + "%");
+            console.log("Rental Discount Amount   : Rs " + rentalDiscountAMount.toFixed(2));
+            console.log("-----------------------------------------");
+            console.log("Total Rent               : Rs " + totalRent.toFixed(2));
+            console.log("-----------------------------------------");
+
+
+
+        }
+        else {
+            console.log(" Customer must be 21 or above and hold a valid license")
+        }
+
+
+        // 18. Inventory Purchase Decision
+
+        let currentStock = 45;
+        let minStockLevel = 55;
+        let sellingPrice = 105;
+        let purchasePrice = 100;
+        let purchaseAmount = 0;
+        let availableBudget = 17200;
+        let needToReStock = 0;
+        let reStockCost = 0;
+        let profitPerUnit = 0;
+        let realProfitMargin = 0;
+        let expectedProfitMargin = 10;
+
+
+        console.log("");
+        console.log("18. Inventory Purchase Decision System");
+        console.log("=========================================");
+        console.log("Current Stock       : " + currentStock + " units");
+        console.log("Minimum Stock Level : " + minStockLevel + " units");
+        console.log("Selling Price       : Rs. " + sellingPrice);
+        console.log("Purchase Price      : Rs. " + purchasePrice);
+        console.log("Available Budget    : Rs. " + availableBudget);
+        console.log("-----------------------------------------");
+
+
+        if (currentStock < minStockLevel) {
+            needToReStock = 100 - currentStock;
+            reStockCost = purchasePrice * needToReStock;
+
+            if (availableBudget >= reStockCost) {
+                // console.log("ReStock can be donne");
+
+                profitPerUnit = sellingPrice - purchasePrice;
+                realProfitMargin = (profitPerUnit / purchasePrice) * 100;
+
+                console.log("Restock Quantity    : " + needToReStock + " units");
+                console.log("Total Restock Cost  : Rs. " + reStockCost);
+                console.log("Profit Margin       : " + realProfitMargin.toFixed(2) + "%");
+
+
+                if (realProfitMargin < expectedProfitMargin) {
+                    console.log("Low Profit Margin");
+                }
+                else {
+                    console.log("Restock profitable");
+                }
+            }
+            else {
+                console.log("Restock Quantity    : " + needToReStock + " units");
+                console.log("Total Restock Cost  : LKR " + reStockCost);
+                console.log("Budget is insufficient to restock")
+            }
+        }
+        else {
+            console.log("No need to restock at the moment");
+        }
+        console.log("-----------------------------------------");
+
+    </script>
+</body>
+
+</html>
