@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 5 – Advanced Logic Challenges</title>
+</head>
+
+<body>
+
+
+    <script>
+        // 25. Password Authentication System
+        let storedUsername = "admin";
+        let storedPassword = "admin123";
+
+        let username = "admin";
+        let password = "admin123";
+        let accountStatus = "active";
+        let failedAttempts = 2;
+
+        console.log("");
+        console.log("25. Password Authentication System");
+        console.log("=========================================");
+
+
+        if (accountStatus === "locked" || failedAttempts >= 3) {
+            accountStatus = "locked";
+            console.log("Account is locked due to too many failed attempts.");
+        } else if (accountStatus === "active") {
+            if (username === storedUsername) {
+                if (password === storedPassword) {
+                    failedAttempts = 0;
+                    console.log("Welcome to Admin Dashboard");
+                } else {
+                    failedAttempts = failedAttempts + 1;
+                    if (failedAttempts >= 3) {
+                        accountStatus = "locked";
+                        console.log("Incorrect password. Maximum attempts reached. Account is now locked.");
+                    } else {
+                        console.log("Incorrect password. Attempts remaining: " + (3 - failedAttempts));
+                    }
+                }
+            } else {
+                failedAttempts = failedAttempts + 1;
+                if (failedAttempts >= 3) {
+                    accountStatus = "locked";
+                    console.log("Incorrect username. Maximum attempts reached. Account is now locked.");
+                } else {
+                    console.log("Incorrect username. Attempts remaining: " + (3 - failedAttempts));
+                }
+            }
+        } else {
+            console.log("Account is inactive.");
+        }
+
+
+        // 26. Flight Ticket Booking System
+        let studentAge = 20;
+        let ticketClass = "Economy";
+        let distance = 1200;
+        let isStudent = true;
+
+        let ratePerKm = 0;
+        let basePrice = 0;
+        let discount = 0;
+        let finalPrice = 0;
+
+
+
+        console.log("");
+        console.log("26. Flight Ticket Booking System");
+        console.log("=========================================");
+
+        console.log("StudentAge       : " + studentAge);
+        console.log("Ticket Class  : " + ticketClass);
+        console.log("Distance        : " + distance + " km")
+
+        if (ticketClass === "Economy") {
+            ratePerKm = 15;
+            basePrice = distance * ratePerKm;
+
+            if (studentAge < 12) {
+                discount = basePrice * 0.20;
+            } else {
+                if (isStudent) {
+                    discount = basePrice * 0.10;
+                } else {
+                    discount = 0;
+                }
+            }
+
+            finalPrice = basePrice - discount;
+
+            if (distance > 1000) {
+                finalPrice = finalPrice + 2000;
+            } else {
+                finalPrice = finalPrice;
+            }
+
+        } else if (ticketClass === "Business") {
+            ratePerKm = 30;
+            basePrice = distance * ratePerKm;
+
+            if (studentAge < 12) {
+                discount = basePrice * 0.20;
+            } else {
+                if (isStudent) {
+                    discount = basePrice * 0.10;
+                } else {
+                    discount = 0;
+                }
+            }
+
+            finalPrice = basePrice - discount;
+
+            if (distance > 1000) {
+                finalPrice = finalPrice + 2000;
+            } else {
+                finalPrice = finalPrice;
+            }
+
+        } else if (ticketClass === "First Class") {
+            ratePerKm = 50;
+            basePrice = distance * ratePerKm;
+
+            if (studentAge < 12) {
+                discount = basePrice * 0.20;
+            } else {
+                if (isStudent) {
+                    discount = basePrice * 0.10;
+                } else {
+                    discount = 0;
+                }
+            }
+
+            finalPrice = basePrice - discount;
+
+            if (distance > 1000) {
+                finalPrice = finalPrice + 2000;
+            } else {
+                finalPrice = finalPrice;
+            }
+
+        } else {
+            console.log("Invalid ticket class entered.");
+        }
+
+        if (ratePerKm > 0) {
+            console.log("Discount: Rs. " + discount);
+            console.log("Final Ticket Price: Rs. " + finalPrice);
+        }
+
+
+        // 27. Insurance Premium Calculator
+
+        let customerAge = 35;
+        let annualIncome = 2500000;
+        let coverageAmount = 1000000;
+        let previousClaims = 2;
+        let rate = 0;
+
+
+        console.log("");
+        console.log("27. Insurance Premium Calculator");
+        console.log("=========================================");
+
+        console.log("Customer Age       : " + customerAge);
+        console.log("Annual Income  : Rs. " + annualIncome.toFixed(2));
+        console.log("Coverage Amount        : Rs. " + coverageAmount.toFixed(2))
+        console.log("Previous Claims        :  " + previousClaims)
+
+
+
+        if (customerAge < 25) {
+            if (previousClaims > 3) {
+                if (annualIncome > 2000000) {
+                    rate = 0.15 + 0.05 - 0.05;
+                } else {
+                    rate = 0.15 + 0.05;
+                }
+            } else {
+                if (annualIncome > 2000000) {
+                    rate = 0.15 - 0.05;
+                } else {
+                    rate = 0.15;
+                }
+            }
+        } else if (customerAge <= 40) {
+            if (previousClaims > 3) {
+                if (annualIncome > 2000000) {
+                    rate = 0.10 + 0.05 - 0.05;
+                } else {
+                    rate = 0.10 + 0.05;
+                }
+            } else {
+                if (annualIncome > 2000000) {
+                    rate = 0.10 - 0.05;
+                } else {
+                    rate = 0.10;
+                }
+            }
+        } else {
+            if (previousClaims > 3) {
+                if (annualIncome > 2000000) {
+                    rate = 0.12 + 0.05 - 0.05;
+                } else {
+                    rate = 0.12 + 0.05;
+                }
+            } else {
+                if (annualIncome > 2000000) {
+                    rate = 0.12 - 0.05;
+                } else {
+                    rate = 0.12;
+                }
+            }
+        }
+
+        let annualPremium = coverageAmount * rate;
+
+        console.log("Final Premium Rate: " + (rate * 100).toFixed(0) + " %");
+        console.log("Annual Premium: Rs. " + annualPremium.toFixed(2));
+
+
+        // 28. Online Exam Eligibility System
+
+
+        let attendance = 70;
+        let assignmentCompletion = 75;
+        let isExamFeePaid = false;
+        let accountState = "suspended";
+        let examFeePaid = "";
+        let reasons = "";
+
+
+        if (isExamFeePaid) {
+            examFeePaid = "Paid";
+        }
+        else {
+            examFeePaid = "Not Paid;"
+        }
+
+        console.log("");
+        console.log(" 28. Online Exam Eligibility System");
+        console.log("=========================================");
+
+        console.log("Attendance             : " + attendance + " %");
+        console.log("Assignment Completion  : " + assignmentCompletion + " %");
+        console.log("Exam Fee               : " + examFeePaid)
+
+
+        if (attendance >= 75) {
+        } else if (attendance < 75) {
+            reasons += "* Attendance is below 75% (Attendace Rate is : " + attendance + "%) \n";
+        } else {
+            reasons += "* Invalid input\n";
+        }
+
+        if (assignmentCompletion >= 80) {
+        } else if (assignmentCompletion < 80) {
+            reasons += "* Assignment completion is below 80% (Completion Rate : " + assignmentCompletion + "%)\n";
+        } else {
+            reasons += "* Invalid input\n";
+        }
+
+        if (isExamFeePaid === true) {
+        } else if (isExamFeePaid === false) {
+            reasons += "* Exam fee not paid\n";
+        } else {
+            reasons += "* Invalid exam fee status\n";
+        }
+
+        if (accountState === "active") {
+        } else if (accountState !== "active") {
+            reasons += "* Account is not active (Account status: " + accountState + ")\n";
+        } else {
+            reasons += "* Invalid account status\n";
+        }
+
+        if (reasons === "") {
+            console.log("You are allowed to take the examination.");
+        } else if (reasons !== "") {
+            console.log("You are not allowed to take the examination \t\n reason(s):\n" + reasons);
+        } else {
+            console.log("Error.");
+        }
+
+
+        // 29. Supermarket Billing System
+
+        let price1 = 500;
+        let qty1 = 2;
+
+        let price2 = 650;
+        let qty2 = 2;
+
+        let price3 = 450;
+        let qty3 = 3;
+
+        let membership = "Regular";
+        let paymentMethod = "Card";
+
+        console.log("");
+        console.log("29. Supermarket Billing System");
+        console.log("=========================================");
+
+
+        let total1 = price1 * qty1;
+        let total2 = price2 * qty2;
+        let total3 = price3 * qty3;
+
+        let subtotal = total1 + total2 + total3;
+
+        let discountRate = 0;
+
+        if (subtotal > 10000) {
+            if (membership === "premium") {
+                discountRate = 0.15;
+            } else {
+                discountRate = 0.10;
+            }
+        } else if (subtotal > 5000) {
+            if (membership === "premium") {
+                discountRate = 0.10;
+            } else {
+                discountRate = 0.05;
+            }
+        } else {
+            if (membership === "premium") {
+                discountRate = 0.05;
+            } else {
+                discountRate = 0;
+            }
+        }
+
+        let discountAmount = subtotal * discountRate;
+        let discountedTotal = subtotal - discountAmount;
+        let cardCharge = 0;
+
+        if (paymentMethod === "card") {
+            cardCharge = discountedTotal * 0.02;
+        } else {
+            cardCharge = 0;
+        }
+
+        let finalBill = discountedTotal + cardCharge;
+
+        let mostExpensive = "";
+
+        if (price1 >= price2) {
+            if (price1 >= price3) {
+                mostExpensive = "Item 1 (Rs. " + price1.toFixed(2) + ")";
+            } else {
+                mostExpensive = "Item 3 (Rs. " + price3.toFixed(2) + ")";
+            }
+        } else {
+            if (price2 >= price3) {
+                mostExpensive = "Item 2 (Rs. " + price2.toFixed(2) + ")";
+            } else {
+                mostExpensive = "Item 3 (Rs. " + price3.toFixed(2) + ")";
+            }
+        }
+
+        console.log("                        Total");
+        console.log("Item 1 : Rs.(" + price1 + " * " + qty1 + ") = " + total1.toFixed(2));
+        console.log("Item 2 : Rs.(" + price2 + " * " + qty2 + ") = " + total2.toFixed(2));
+        console.log("Item 3 : Rs.(" + price3 + " * " + qty3 + ") = " + total3.toFixed(2));
+        console.log("Subtotal:                   Rs. " + subtotal.toFixed(2));
+        console.log("-----------------------------------------");
+
+        console.log("Discount Applied (" + (discountRate * 100) + "%): -Rs. " + discountAmount.toFixed(2));
+        console.log("Card Charge (2%): +Rs. " + cardCharge.toFixed(2));
+        console.log("Final Bill: Rs. " + finalBill.toFixed(2));
+        console.log("-----------------------------------------");
+
+        console.log("Most Expensive Product: " + mostExpensive);
+
+
+
+
+        // 30. Complete Banking Management Simulation
+        let accountBalance = 50000;
+        let transactionType = "Deposit";
+        let accountActiveStatus = "Active";
+        let dailyTransactionCount = 3;
+        let transactionAmount = 50000;
+        let transactionStatus = "";
+
+
+        console.log("");
+        console.log("30. Complete Banking Management Simulation");
+        console.log("=========================================");
+
+
+        console.log("Account Balance             : Rs. " + accountBalance.toFixed(2));
+        console.log("Trasaction Type             :     " + transactionType);
+        console.log("Account Status              :     " + accountActiveStatus);
+        console.log("Trasaction Amount           : Rs. " + transactionAmount.toFixed(2));
+
+        if (accountActiveStatus !== "Active") {
+            transactionStatus = "Account is inactive.";
+        } else if (transactionAmount <= 0) {
+            transactionStatus = "Invalid transaction amount.";
+        } else {
+            if (transactionType === "Deposit") {
+                accountBalance += transactionAmount;
+
+                if (transactionAmount > 500000) {
+                    transactionStatus = "Success (Pending Verification): \nDeposit exceeds Rs. 500,000.";
+                } else {
+                    transactionStatus = "Deposit Successfully completed.";
+                }
+
+            } else if (transactionType === "Withdraw") {
+                if (dailyTransactionCount >= 5) {
+                    transactionStatus = "Maximum 5 daily transaction limit reached.";
+                } else if (transactionAmount > accountBalance) {
+                    transactionStatus = "Insufficient balance for withdrawal.";
+                } else {
+                    accountBalance -= transactionAmount;
+                    dailyTransactionCount += 1;
+
+                    if (accountBalance < 1000) {
+                        transactionStatus = "Successfully withdrawed your remaining balance is below Rs. 1,000).";
+                    } else {
+                        transactionStatus = "Withdrawal Successfully completed.";
+                    }
+                }
+
+            } else if (transactionType === "Transfer") {
+                let transferFee = 100;
+                let totalDeduction = transactionAmount + transferFee;
+
+                if (totalDeduction > accountBalance) {
+                    transactionStatus = "Insufficient balance ,Rs. 100 transfer fee applied.";
+                } else {
+                    accountBalance -= totalDeduction;
+                    transactionStatus = "Transfer completed, Rs. 100 fee applied.";
+                }
+
+            } else {
+                transactionStatus = "Invalid transaction type.";
+            }
+        }
+
+        console.log("Transaction Status: " + transactionStatus);
+        console.log("Updated Balance             : Rs." + accountBalance);
+
+    </script>
+</body>
+
+</html>
