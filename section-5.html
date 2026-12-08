@@ -57,8 +57,8 @@
 
 
         // 26. Flight Ticket Booking System
-        let studentAge = 20;
-        let ticketClass = "Economy";
+        let studentAge = 10;
+        let ticketClass = "Business";
         let distance = 1200;
         let isStudent = true;
 
@@ -74,8 +74,8 @@
         console.log("=========================================");
 
         console.log("StudentAge       : " + studentAge);
-        console.log("Ticket Class  : " + ticketClass);
-        console.log("Distance        : " + distance + " km")
+        console.log("Ticket Class     : " + ticketClass);
+        console.log("Distance         : " + distance + " km")
 
         if (ticketClass === "Economy") {
             ratePerKm = 15;
@@ -223,68 +223,83 @@
         console.log("Annual Premium: Rs. " + annualPremium.toFixed(2));
 
 
-        // 28. Online Exam Eligibility System
 
+        // 28. Online Exam Eligibility System
 
         let attendance = 70;
         let assignmentCompletion = 75;
         let isExamFeePaid = false;
-        let accountState = "suspended";
+        let accountState = "inactive";
         let examFeePaid = "";
         let reasons = "";
 
-
-        if (isExamFeePaid) {
+        if (isExamFeePaid === true) {
             examFeePaid = "Paid";
         }
         else {
-            examFeePaid = "Not Paid;"
+            examFeePaid = "Not Paid";
         }
 
         console.log("");
-        console.log(" 28. Online Exam Eligibility System");
+        console.log("28. Online Exam Eligibility System");
         console.log("=========================================");
 
         console.log("Attendance             : " + attendance + " %");
         console.log("Assignment Completion  : " + assignmentCompletion + " %");
-        console.log("Exam Fee               : " + examFeePaid)
+        console.log("Exam Fee               : " + examFeePaid);
+        console.log("Account Status         : " + accountState);
 
-
-        if (attendance >= 75) {
-        } else if (attendance < 75) {
-            reasons += "* Attendance is below 75% (Attendace Rate is : " + attendance + "%) \n";
-        } else {
-            reasons += "* Invalid input\n";
+        //  attendance
+        if (attendance >= 75 && attendance <= 100) {
+        }
+        else if (attendance >= 0 && attendance < 75) {
+            reasons += " * Attendance is below 75% (Attendance Rate: " + attendance + "%)\n";
+        }
+        else {
+            reasons += "\t * Invalid attendance percentage\n";
         }
 
-        if (assignmentCompletion >= 80) {
-        } else if (assignmentCompletion < 80) {
-            reasons += "* Assignment completion is below 80% (Completion Rate : " + assignmentCompletion + "%)\n";
-        } else {
-            reasons += "* Invalid input\n";
+        //  assignment completion
+        if (assignmentCompletion >= 80 && assignmentCompletion <= 100) {
+        }
+        else if (assignmentCompletion >= 0 && assignmentCompletion < 80) {
+            reasons += "\t * Assignment completion is below 80% (Completion Rate: " + assignmentCompletion + "%)\n";
+        }
+        else {
+            reasons += "\t * Invalid assignment completion percentage\n";
         }
 
+        //  exam fee
         if (isExamFeePaid === true) {
-        } else if (isExamFeePaid === false) {
-            reasons += "* Exam fee not paid\n";
-        } else {
-            reasons += "* Invalid exam fee status\n";
+        }
+        else if (isExamFeePaid === false) {
+            reasons += "\t * Exam fee not paid\n";
+        }
+        else {
+            reasons += "\t * Invalid exam fee status\n";
         }
 
+        //  account status
         if (accountState === "active") {
-        } else if (accountState !== "active") {
-            reasons += "* Account is not active (Account status: " + accountState + ")\n";
-        } else {
+        }
+        else if (accountState === "inactive") {
+            reasons += "\t * Account is not active\n";
+        }
+        else {
             reasons += "* Invalid account status\n";
         }
 
+        //  eligibility
         if (reasons === "") {
             console.log("You are allowed to take the examination.");
-        } else if (reasons !== "") {
-            console.log("You are not allowed to take the examination \t\n reason(s):\n" + reasons);
-        } else {
-            console.log("Error.");
         }
+        else {
+            console.log("You are not allowed to take the examination.");
+            console.log("Reason(s):\n \t" + reasons);
+        }
+
+        console.log("-----------------------------------------");
+
 
 
         // 29. Supermarket Billing System
@@ -305,81 +320,115 @@
         console.log("29. Supermarket Billing System");
         console.log("=========================================");
 
+        if (price1 < 0 || price2 < 0 || price3 < 0 ||
+            qty1 <= 0 || qty2 <= 0 || qty3 <= 0) {
 
-        let total1 = price1 * qty1;
-        let total2 = price2 * qty2;
-        let total3 = price3 * qty3;
+            console.log("Invalid product price or quantity.");
 
-        let subtotal = total1 + total2 + total3;
+        }
+        else if ((membership !== "Regular" && membership !== "Premium") ||
+            (paymentMethod !== "Card" && paymentMethod !== "Cash")) {
 
-        let discountRate = 0;
+            console.log("Invalid membership or payment method.");
 
-        if (subtotal > 10000) {
-            if (membership === "premium") {
-                discountRate = 0.15;
-            } else {
-                discountRate = 0.10;
+        }
+        else {
+
+            let total1 = price1 * qty1;
+            let total2 = price2 * qty2;
+            let total3 = price3 * qty3;
+
+            let subtotal = total1 + total2 + total3;
+
+            let discountRate = 0;
+
+            //  discount
+            if (subtotal > 10000) {
+                if (membership === "Premium") {
+                    discountRate = 0.15;
+                }
+                else {
+                    discountRate = 0.10;
+                }
             }
-        } else if (subtotal > 5000) {
-            if (membership === "premium") {
-                discountRate = 0.10;
-            } else {
-                discountRate = 0.05;
+            else if (subtotal > 5000) {
+                if (membership === "Premium") {
+                    discountRate = 0.10;
+                }
+                else {
+                    discountRate = 0.05;
+                }
             }
-        } else {
-            if (membership === "premium") {
-                discountRate = 0.05;
-            } else {
-                discountRate = 0;
+            else {
+                if (membership === "Premium") {
+                    discountRate = 0.05;
+                }
+                else {
+                    discountRate = 0;
+                }
             }
+
+            let discountAmount = subtotal * discountRate;
+            let discountedTotal = subtotal - discountAmount;
+            let cardCharge = 0;
+
+            //  card payment charge
+            if (paymentMethod === "Card") {
+                cardCharge = discountedTotal * 0.02;
+            }
+            else {
+                cardCharge = 0;
+            }
+
+            let finalBill = discountedTotal + cardCharge;
+
+            // most expensive product
+            let mostExpensive = "";
+
+            if (price1 >= price2) {
+                if (price1 >= price3) {
+                    mostExpensive = "Item 1 (Rs. " + price1.toFixed(2) + ")";
+                }
+                else {
+                    mostExpensive = "Item 3 (Rs. " + price3.toFixed(2) + ")";
+                }
+            }
+            else {
+                if (price2 >= price3) {
+                    mostExpensive = "Item 2 (Rs. " + price2.toFixed(2) + ")";
+                }
+                else {
+                    mostExpensive = "Item 3 (Rs. " + price3.toFixed(2) + ")";
+                }
+            }
+
+            // Display bill
+            console.log("Membership     : " + membership);
+            console.log("Payment Method : " + paymentMethod);
+            console.log("-----------------------------------------");
+
+            console.log("Item 1         : Rs.(" + price1 + " * " + qty1 + ") = " + total1.toFixed(2));
+            console.log("Item 2         : Rs.(" + price2 + " * " + qty2 + ") = " + total2.toFixed(2));
+            console.log("Item 3         : Rs.(" + price3 + " * " + qty3 + ") = " + total3.toFixed(2));
+
+            console.log("-----------------------------------------");
+            console.log("Subtotal             : Rs. " + subtotal.toFixed(2));
+            console.log("Discount Applied (" + (discountRate * 100) + "%): -Rs. " + discountAmount.toFixed(2));
+            console.log("Card Charge (2%)     : +Rs. " + cardCharge.toFixed(2));
+            console.log("Final Bill           : Rs. " + finalBill.toFixed(2));
+            console.log("-----------------------------------------");
+
+            console.log("Most Expensive Product: " + mostExpensive);
         }
 
-        let discountAmount = subtotal * discountRate;
-        let discountedTotal = subtotal - discountAmount;
-        let cardCharge = 0;
-
-        if (paymentMethod === "card") {
-            cardCharge = discountedTotal * 0.02;
-        } else {
-            cardCharge = 0;
-        }
-
-        let finalBill = discountedTotal + cardCharge;
-
-        let mostExpensive = "";
-
-        if (price1 >= price2) {
-            if (price1 >= price3) {
-                mostExpensive = "Item 1 (Rs. " + price1.toFixed(2) + ")";
-            } else {
-                mostExpensive = "Item 3 (Rs. " + price3.toFixed(2) + ")";
-            }
-        } else {
-            if (price2 >= price3) {
-                mostExpensive = "Item 2 (Rs. " + price2.toFixed(2) + ")";
-            } else {
-                mostExpensive = "Item 3 (Rs. " + price3.toFixed(2) + ")";
-            }
-        }
-
-        console.log("                        Total");
-        console.log("Item 1 : Rs.(" + price1 + " * " + qty1 + ") = " + total1.toFixed(2));
-        console.log("Item 2 : Rs.(" + price2 + " * " + qty2 + ") = " + total2.toFixed(2));
-        console.log("Item 3 : Rs.(" + price3 + " * " + qty3 + ") = " + total3.toFixed(2));
-        console.log("Subtotal:                   Rs. " + subtotal.toFixed(2));
         console.log("-----------------------------------------");
 
-        console.log("Discount Applied (" + (discountRate * 100) + "%): -Rs. " + discountAmount.toFixed(2));
-        console.log("Card Charge (2%): +Rs. " + cardCharge.toFixed(2));
-        console.log("Final Bill: Rs. " + finalBill.toFixed(2));
-        console.log("-----------------------------------------");
-
-        console.log("Most Expensive Product: " + mostExpensive);
 
 
 
 
         // 30. Complete Banking Management Simulation
+
         let accountBalance = 50000;
         let transactionType = "Deposit";
         let accountActiveStatus = "Active";
@@ -387,65 +436,86 @@
         let transactionAmount = 50000;
         let transactionStatus = "";
 
-
         console.log("");
         console.log("30. Complete Banking Management Simulation");
         console.log("=========================================");
 
-
         console.log("Account Balance             : Rs. " + accountBalance.toFixed(2));
-        console.log("Trasaction Type             :     " + transactionType);
-        console.log("Account Status              :     " + accountActiveStatus);
-        console.log("Trasaction Amount           : Rs. " + transactionAmount.toFixed(2));
+        console.log("Transaction Type            : " + transactionType);
+        console.log("Account Status              : " + accountActiveStatus);
+        console.log("Transaction Amount          : Rs. " + transactionAmount.toFixed(2));
+        console.log("Daily Transaction Count     : " + dailyTransactionCount);
 
         if (accountActiveStatus !== "Active") {
             transactionStatus = "Account is inactive.";
-        } else if (transactionAmount <= 0) {
-            transactionStatus = "Invalid transaction amount.";
-        } else {
+        }
+        else if (accountBalance < 0 || transactionAmount <= 0 ||
+            dailyTransactionCount < 0 ||
+            dailyTransactionCount % 1 !== 0) {
+
+            transactionStatus = "Invalid input.";
+        }
+        else if (dailyTransactionCount >= 5) {
+            transactionStatus = "Maximum 5 daily transactions reached.";
+        }
+        else {
+
             if (transactionType === "Deposit") {
-                accountBalance += transactionAmount;
 
                 if (transactionAmount > 500000) {
-                    transactionStatus = "Success (Pending Verification): \nDeposit exceeds Rs. 500,000.";
-                } else {
-                    transactionStatus = "Deposit Successfully completed.";
+                    transactionStatus = "Pending Verification: Deposit exceeds Rs. 500,000.";
+                }
+                else {
+                    accountBalance += transactionAmount;
+                    dailyTransactionCount += 1;
+                    transactionStatus = "Deposit successfully completed.";
                 }
 
-            } else if (transactionType === "Withdraw") {
-                if (dailyTransactionCount >= 5) {
-                    transactionStatus = "Maximum 5 daily transaction limit reached.";
-                } else if (transactionAmount > accountBalance) {
+            }
+            else if (transactionType === "Withdraw") {
+
+                if (transactionAmount > accountBalance) {
                     transactionStatus = "Insufficient balance for withdrawal.";
-                } else {
+                }
+                else {
                     accountBalance -= transactionAmount;
                     dailyTransactionCount += 1;
 
                     if (accountBalance < 1000) {
-                        transactionStatus = "Successfully withdrawed your remaining balance is below Rs. 1,000).";
-                    } else {
-                        transactionStatus = "Withdrawal Successfully completed.";
+                        transactionStatus = "Withdrawal successful. Warning: Remaining balance is below Rs. 1,000.";
+                    }
+                    else {
+                        transactionStatus = "Withdrawal successfully completed.";
                     }
                 }
 
-            } else if (transactionType === "Transfer") {
+            }
+            else if (transactionType === "Transfer") {
+
                 let transferFee = 100;
                 let totalDeduction = transactionAmount + transferFee;
 
                 if (totalDeduction > accountBalance) {
-                    transactionStatus = "Insufficient balance ,Rs. 100 transfer fee applied.";
-                } else {
+                    transactionStatus = "Insufficient balance including Rs. 100 transfer fee.";
+                }
+                else {
                     accountBalance -= totalDeduction;
-                    transactionStatus = "Transfer completed, Rs. 100 fee applied.";
+                    dailyTransactionCount += 1;
+                    transactionStatus = "Transfer successfully completed. Rs. 100 fee applied.";
                 }
 
-            } else {
+            }
+            else {
                 transactionStatus = "Invalid transaction type.";
             }
         }
 
+        console.log("-----------------------------------------");
         console.log("Transaction Status: " + transactionStatus);
-        console.log("Updated Balance             : Rs." + accountBalance);
+        console.log("Updated Balance: Rs. " + accountBalance.toFixed(2));
+        console.log("Daily Transaction Count: " + dailyTransactionCount);
+        console.log("-----------------------------------------");
+
 
     </script>
 </body>

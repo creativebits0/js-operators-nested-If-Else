@@ -10,61 +10,88 @@
 <body>
     <script>
         // 19. Hospital Patient Priority System
-        // • Emergency: Oxygen level < 90%, Heart Rate > 130 or < 45 bpm, or Temperature > 40.0°C (104°F) / < 35.0°C (95°F).
-        // • High Priority: Oxygen level 90–94%, Heart Rate 101–130 or 45–50 bpm, Temperature 38.5–40.0°C, or vulnerable age groups (Age < 5 or Age > 65) with slightly elevated vitals.
-        // • Normal Priority: All vitals fall within standard resting ranges.
-        let patientAge = 70;
+        // Sample
+        // EMERGENCY:
+        // Oxygen level < 90%
+        // Heart rate > 130 or < 45 bpm
+        // Temperature > 40°C or < 35°C
+        //
+        // HIGH PRIORITY:
+        // Oxygen level 90% - 94%
+        // Heart rate 101 - 130 or 45 - 50 bpm
+        // Temperature >= 38.5°C
+        // Vulnerable age groups (< 5 or > 65) with slightly elevated vitals
+        //
+        // NORMAL PRIORITY:
+        // All vitals within normal sample ranges
+
+        let patientAge = 30;
         let bodyTemp = 38.2;
         let heartRate = 95;
         let oxygenLevel = 76;
 
         let priority = "";
 
-        // emergency
-        if (oxygenLevel < 90) {
-            priority = "Emergency";
-        } else if (oxygenLevel <= 94) {
-            if (heartRate > 130 || heartRate < 45) {
-                priority = "Emergency";
-            } else if (bodyTemp > 40.0 || bodyTemp < 35.0) {
-                priority = "Emergency";
-            } else {
-                priority = "High Priority";
-            }
-        } else {
-            if (heartRate > 130 || heartRate < 45) {
-                priority = "Emergency";
-            } else if (heartRate > 100 || heartRate < 50) {
-                if (bodyTemp > 40.0 || bodyTemp < 35.0) {
-                    priority = "Emergency";
-                } else {
-                    priority = "High Priority";
-                }
-            } else {
-                if (bodyTemp > 40.0 || bodyTemp < 35.0) {
-                    priority = "Emergency";
-                } else if (bodyTemp >= 38.5) {
-                    priority = "High Priority";
-                } else if (bodyTemp >= 37.8) {
-                    if (patientAge < 5 || patientAge > 65) {
-                        priority = "High Priority";
-                    } else {
-                        priority = "Normal Priority";
-                    }
-                } else {
-                    priority = "Normal Priority";
-                }
-            }
-        }
         console.log("");
         console.log("19. Hospital Patient Priority System");
         console.log("=========================================");
-        console.log("Patient Age       : " + patientAge);
-        console.log("Body Temperature  : " + bodyTemp + " °C");
-        console.log("Heart Rate        : " + heartRate + " bpm")
-        console.log("Oxygen level      : " + oxygenLevel + " %");
-        console.log("Patient Priority Classification:      : " + priority);
+
+        if (patientAge >= 0 && bodyTemp > 0 &&
+            heartRate > 0 && oxygenLevel >= 0 && oxygenLevel <= 100) {
+
+            // Emergency 
+            if (oxygenLevel < 90) {
+                priority = "Emergency";
+            }
+            else if (heartRate > 130 || heartRate < 45) {
+                priority = "Emergency";
+            }
+            else if (bodyTemp > 40.0 || bodyTemp < 35.0) {
+                priority = "Emergency";
+            }
+
+            // High Priority 
+            else if (oxygenLevel <= 94) {
+                priority = "High Priority";
+            }
+            else if (heartRate > 100 || heartRate <= 50) {
+                priority = "High Priority";
+            }
+            else if (bodyTemp >= 38.5) {
+                priority = "High Priority";
+            }
+
+            // Age Groups
+            else if (patientAge < 5 || patientAge > 65) {
+
+                if (bodyTemp >= 37.8 || heartRate > 90 || oxygenLevel < 96) {
+                    priority = "High Priority";
+                }
+                else {
+                    priority = "Normal Priority";
+                }
+            }
+
+            // Normal Priority
+            else {
+                priority = "Normal Priority";
+            }
+
+            console.log("Patient Age       : " + patientAge);
+            console.log("Body Temperature  : " + bodyTemp + " °C");
+            console.log("Heart Rate        : " + heartRate + " bpm");
+            console.log("Oxygen Level      : " + oxygenLevel + "%");
+            console.log("-----------------------------------------");
+            console.log("Patient Priority  : " + priority);
+
+        }
+        else {
+            console.log("Status            : Invalid patient details");
+        }
+
         console.log("-----------------------------------------");
+
+
 
 
         // 20. Internet Data Package System
@@ -72,15 +99,17 @@
         let customerPackage = "Pro";
         let dataUsage = 75.7;
         let packageLimit = 50;
+
         let usagePercentage = (dataUsage / packageLimit) * 100;
         let status = "";
         let extraGB = 0;
         let extraCharge = 0;
 
-
         if (packageLimit <= 0 || dataUsage < 0) {
             console.log("Invalid input");
-        } else {
+        }
+        else {
+            // Checkusage 
             if (usagePercentage < 50) {
                 status = "Normal";
             }
@@ -89,33 +118,31 @@
             }
             else {
                 status = "Critical warning";
-
-                if (dataUsage > packageLimit) {
-                    extraGB = dataUsage - packageLimit;
-                    extraCharge = extraGB * 100;
-                }
-                else {
-                    extraGB = 0;
-                    extraCharge = 0;
-                }
             }
+
+            // additional usage 
+            if (dataUsage > packageLimit) {
+                extraGB = dataUsage - packageLimit;
+                extraCharge = extraGB * 100;
+            }
+            else {
+                extraGB = 0;
+                extraCharge = 0;
+            }
+
             console.log("");
-            console.log(" 20. Internet Data Package System");
+            console.log("20. Internet Data Package System");
             console.log("=========================================");
-            console.log("Package: " + customerPackage);
-            console.log("Monthly Limit: " + packageLimit + " GB");
-            console.log("Data Used: " + dataUsage + " GB (" + usagePercentage.toFixed(2) + " %)");
-            console.log("Status: " + status);
-
-            if (extraGB > 0) {
-                console.log("Additional Usage: " + extraGB.toFixed(2) + " GB");
-                console.log("Extra Charge: Rs. " + extraCharge.toFixed(2));
-            } else {
-                console.log("Additional Usage: 0 GB");
-                console.log("Extra Charge: Rs. 0.00");
-            }
+            console.log("Package            : " + customerPackage);
+            console.log("Monthly Limit      : " + packageLimit + " GB");
+            console.log("Data Used          : " + dataUsage + " GB (" + usagePercentage.toFixed(2) + " %)");
+            console.log("Status             : " + status);
+            console.log("Additional Usage   : " + extraGB.toFixed(2) + " GB");
+            console.log("Extra Charge       : Rs. " + extraCharge.toFixed(2));
         }
+
         console.log("-----------------------------------------");
+
 
 
         // 21. Hotel Room Booking System
@@ -130,50 +157,61 @@
         let availableRooms = 3;
         let isPremiumMember = true;
 
-        console.log("Customer Age : " + customerAge);
-        console.log("No of Days : " + days);
-        console.log("Room Type  : " + roomType);
+        console.log("Customer Age       : " + customerAge);
+        console.log("No of Days         : " + days);
+        console.log("Room Type          : " + roomType);
 
-        if (customerAge >= 18) {
-            if (availableRooms > 0) {
-                let ratePerDay = 0;
-
-                if (roomType === "Standard") {
-                    ratePerDay = 5000;
-                } else if (roomType === "Deluxe") {
-                    ratePerDay = 8000;
-                } else if (roomType === "Luxury") {
-                    ratePerDay = 15000;
-                } else {
-                    console.log("Invalid room type.");
-                }
-
-                if (ratePerDay > 0) {
-                    let total = ratePerDay * days;
-                    let discountRate = 0;
-
-                    if (isPremiumMember) {
-                        discountRate = discountRate + 0.10;
-                    }
-
-                    if (days > 7) {
-                        discountRate = discountRate + 0.05;
-                    }
-
-                    let discountAmount = total * discountRate;
-
-                    let finalPayment = total - discountAmount;
-
-                    console.log("Total : Rs. " + total.toFixed(2));
-                    console.log("Discount : Rs. " + discountAmount.toFixed(2));
-                    console.log("Final Payment: Rs. " + finalPayment.toFixed(2));
-                }
-            } else {
-                console.log("No rooms available.");
-            }
-        } else {
+        if (customerAge < 18) {
             console.log("Customer must be 18 or above.");
         }
+        else if (days <= 0 || availableRooms < 0) {
+            console.log("Invalid input.");
+        }
+        else if (availableRooms == 0) {
+            console.log("No rooms available.");
+        }
+        else {
+            let ratePerDay = 0;
+
+            if (roomType === "Standard") {
+                ratePerDay = 5000;
+            }
+            else if (roomType === "Deluxe") {
+                ratePerDay = 8000;
+            }
+            else if (roomType === "Luxury") {
+                ratePerDay = 15000;
+            }
+            else {
+                console.log("Invalid room type.");
+            }
+
+            if (ratePerDay > 0) {
+                let total = ratePerDay * days;
+                let discountRate = 0;
+
+                if (isPremiumMember === true) {
+                    discountRate = discountRate + 0.10;
+                }
+
+                if (days > 7) {
+                    discountRate = discountRate + 0.05;
+                }
+
+                let discountAmount = total * discountRate;
+                let finalPayment = total - discountAmount;
+
+                console.log("-----------------------------------------");
+                console.log("Rate Per Day          : Rs. " + ratePerDay.toFixed(2));
+                console.log("Total Before Discount : Rs. " + total.toFixed(2));
+                console.log("Total Discount        : " + (discountRate * 100) + "%");
+                console.log("Discount Amount       : Rs. " + discountAmount.toFixed(2));
+                console.log("Final Payment         : Rs. " + finalPayment.toFixed(2));
+            }
+        }
+
+        console.log("-----------------------------------------");
+
 
 
         // 22. Mobile Recharge System
@@ -188,51 +226,53 @@
         console.log("");
         console.log("22. Mobile Recharge System");
         console.log("=========================================");
-        console.log("Balance         : Rs. " + bonus.toFixed(2));
-        console.log("Recharge Amount : Rs. " + bonus.toFixed(2));
-        console.log("Customer Type   :" + customerType);
+        console.log("Current Balance : Rs. " + currentBalance.toFixed(2));
+        console.log("Recharge Amount : Rs. " + rechargeAmount.toFixed(2));
+        console.log("Customer Type   : " + customerType);
 
-        if (rechargeAmount > 0) {
+        if (currentBalance < 0 || rechargeAmount <= 0) {
+            console.log("Invalid input.");
+        }
+        else if (customerType !== "Premium" && customerType !== "Regular") {
+            console.log("Invalid customer type.");
+        }
+        else {
+            // recharge bonus
             if (rechargeAmount > 1000) {
                 bonus = rechargeAmount * 0.10;
-            } else if (rechargeAmount > 500) {
+            }
+            else if (rechargeAmount > 500) {
                 bonus = rechargeAmount * 0.05;
-            } else {
+            }
+            else {
                 bonus = 0;
             }
 
+            // Additional bonus for Premium customers
             if (customerType === "Premium") {
                 bonus = bonus + (rechargeAmount * 0.05);
-            } else {
-                bonus = bonus;
             }
 
+            // final balance
             finalBalance = currentBalance + rechargeAmount + bonus;
+
+            console.log("-----------------------------------------");
             console.log("Recharge Successful!");
-
-            console.log("Bonus : Rs. " + bonus.toFixed(2));
-            console.log("Final Balance: Rs. " + finalBalance.toFixed(2));
-
-        } else {
-            console.log("Invalid recharge amount.");
+            console.log("Recharge Bonus  : Rs. " + bonus.toFixed(2));
+            console.log("Final Balance   : Rs. " + finalBalance.toFixed(2));
         }
+
         console.log("-----------------------------------------");
+
+
 
 
 
         // 23. Traffic Fine Calculator
 
-
-        // • excessSpeed <= 0: Sets the fine to LKR 0.
-        // • excessSpeed <= 10: Sets the fine to LKR 1,000.
-        // • excessSpeed <= 20: Sets the fine to LKR 2,000.
-        // • above 20 km/h: Sets the fine to LKR 5,000.
-
-
         console.log("");
         console.log("23. Traffic Fine Calculator");
         console.log("=========================================");
-
 
         let vehicleType = "Bike";
         let speedLimit = 60;
@@ -242,56 +282,51 @@
         let excessSpeed = actualSpeed - speedLimit;
         let fine = 0;
 
-        if (speedLimit < 0 || actualSpeed < 0 || previousViolations < 0) {
+        if (speedLimit <= 0 || actualSpeed < 0 || previousViolations < 0) {
             console.log("Invalid input.");
-        } else {
-            console.log("Vehicle Type: " + vehicleType);
+        }
+        else if (vehicleType !== "Bike" && vehicleType !== "Car" && vehicleType !== "Van") {
+            console.log("Invalid vehicle type.");
+        }
+        else {
+            console.log("Vehicle Type       : " + vehicleType);
+            console.log("Speed Limit        : " + speedLimit + " km/h");
+            console.log("Actual Speed       : " + actualSpeed + " km/h");
 
+            //  fine
             if (excessSpeed <= 0) {
                 fine = 0;
-                console.log("The speed limit not exceeded.");
-                console.log("Total Fine: Rs. " + fine);
-
-                if (previousViolations > 3) {
-                    console.log("Alert: High Risk Driver");
-                } else {
-                    console.log("Driver Risk Status: Normal");
-                }
-
-            } else if (excessSpeed <= 10) {
-                fine = 1000;
-                console.log("Status: Exceeded speed limit => " + excessSpeed + " km/h.");
-                console.log("Total Fine: Rs. " + fine);
-
-                if (previousViolations > 3) {
-                    console.log("Alert: High Risk Driver");
-                } else {
-                    console.log("Driver Risk Status: Normal");
-                }
-
-            } else if (excessSpeed <= 20) {
-                fine = 2000;
-                console.log("Status: Exceeded speed limit => " + excessSpeed + " km/h.");
-                console.log("Total Fine: Rs. " + fine);
-
-                if (previousViolations > 3) {
-                    console.log("Alert: High Risk Driver");
-                } else {
-                    console.log("Driver Risk Status: Normal");
-                }
-
-            } else {
-                fine = 5000;
-                console.log("Status: Exceeded speed limit => " + excessSpeed + " km/h.");
-                console.log("Total Fine: Rs. " + fine);
-
-                if (previousViolations > 3) {
-                    console.log("Alert: High Risk Driver");
-                } else {
-                    console.log("Driver Risk Status: Normal");
-                }
+                console.log("Within speed limit.");
             }
+            else if (excessSpeed <= 10) {
+                fine = 1000;
+                console.log("Exceeded speed limit by " + excessSpeed + " km/h.");
+            }
+            else if (excessSpeed <= 20) {
+                fine = 2000;
+                console.log("Exceeded speed limit by " + excessSpeed + " km/h.");
+            }
+            else {
+                fine = 5000;
+                console.log("Exceeded speed limit by " + excessSpeed + " km/h.");
+            }
+
+            // fine
+            console.log("Total Fine         : Rs. " + fine.toFixed(2));
+
+            // driver risk
+            if (previousViolations > 3) {
+                console.log("Alert              : High Risk Driver");
+            }
+            else {
+                console.log("Driver Risk Normal");
+            }
+
+            console.log("Previous Violations: " + previousViolations);
         }
+
+        console.log("-----------------------------------------");
+
 
         // 24. Employee Promotion System
         let experience = 4;
@@ -320,7 +355,7 @@
                             console.log("Junior Promotion Eligible");
                         }
                     } else {
-                        console.log("Not Eligible: Minimum 5 completed projects required.");
+                        console.log("Not Eligible: Minimum, 5 completed projects required.");
                     }
                 } else {
                     console.log("Not Eligible: Minimum 90% attendance required.");

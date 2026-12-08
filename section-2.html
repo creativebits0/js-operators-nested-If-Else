@@ -164,7 +164,7 @@
 
             if (finalBill > 5000) {
                 console.log("Warning            : High Electricity Usage");
-            } 
+            }
         }
         console.log("-----------------------------------------");
 
@@ -214,7 +214,7 @@
         // purchaseDiscount = purchaseAmount * discountRate;
         totalBeforMembershipDiscount = purchaseAmount - purchaseDiscount;
 
-        // customer type premium
+        // customer is premium type ans membership status is active
         if (customerType == "Premium" && membershipStatus == "Active") {
             membershipDiscount = totalBeforMembershipDiscount * 0.05;
             totalAfterDiscount = totalBeforMembershipDiscount - membershipDiscount;
@@ -306,15 +306,16 @@
         console.log("-----------------------------------------");
 
 
+
         // 12. Employee Salary & Tax Calculator
 
-        let basicSalary = 320000;
-        let overTimeHours = 14;
+        let basicSalary = 220000;
+        let overTimeHours = 20;
         let employeeCategory = "Permanent";
         let overTimeRatePerHour = 500;
         let overTimePayment = 0;
         let allowance = 0;
-        let grossSalary = 0;
+        let salaryBeforeTax = 0;
         let taxPercentage = 0;
         let taxAmount = 0;
         let finalSalary = 0;
@@ -323,50 +324,92 @@
         console.log("12. Employee Salary & Tax Calculator");
         console.log("=========================================");
 
-        if (employeeCategory === "Permanent") {
-            //  Overtime Payment
-            if (overTimeHours > 0) {
-                overTimePayment = overTimeHours * overTimeRatePerHour;
-            } else {
+        if (basicSalary > 0 && overTimeHours >= 0) {
+
+            if (employeeCategory === "Permanent") {
+
+                // Overtime Payment
+                if (overTimeHours > 0) {
+                    overTimePayment = overTimeHours * overTimeRatePerHour;
+                }
+                else {
+                    overTimePayment = 0;
+                }
+
+                // Allowance
+                if (basicSalary > 100000) {
+                    allowance = basicSalary * 0.20;
+                }
+                else {
+                    allowance = 0;
+                }
+
+                // Salary Before Tax
+                salaryBeforeTax = basicSalary + overTimePayment + allowance;
+
+                // Tax
+                if (salaryBeforeTax > 200000) {
+                    taxPercentage = 0.10;
+                    taxAmount = salaryBeforeTax * taxPercentage;
+                }
+                else {
+                    taxPercentage = 0;
+                    taxAmount = 0;
+                }
+
+                // Net Salary
+                finalSalary = salaryBeforeTax - taxAmount;
+
+            }
+            else if (employeeCategory === "Contract") {
+
+                // Contract employees receive basic salary only
                 overTimePayment = 0;
-            }
-
-            // Allowance
-            if (basicSalary > 100000) {
-                allowance = basicSalary * 0.20;
-            } else {
                 allowance = 0;
+
+                salaryBeforeTax = basicSalary;
+
+                // Tax
+                if (salaryBeforeTax > 200000) {
+                    taxPercentage = 0.10;
+                    taxAmount = salaryBeforeTax * taxPercentage;
+                }
+                else {
+                    taxPercentage = 0;
+                    taxAmount = 0;
+                }
+
+                // Net Salary
+                finalSalary = salaryBeforeTax - taxAmount;
+
+            }
+            else {
+                console.log("Status              : Invalid employee category");
             }
 
-            // Gross Salary 
-            grossSalary = basicSalary + overTimePayment + allowance;
+            if (employeeCategory === "Permanent" || employeeCategory === "Contract") {
 
-            //Tax 
-            if (grossSalary > 200000) {
-                taxPercentage = 0.10;
-                taxAmount = grossSalary * taxPercentage;
-            } else {
-                taxPercentage = 0;
-                taxAmount = 0;
+                console.log("Employee Category   : " + employeeCategory);
+                console.log("Basic Salary        : Rs. " + basicSalary.toFixed(2));
+                console.log("Overtime Hours      : " + overTimeHours);
+                console.log("Overtime Payment    : Rs. " + overTimePayment.toFixed(2));
+                console.log("Allowance           : Rs. " + allowance.toFixed(2));
+                console.log("Gross Salary        : Rs. " + salaryBeforeTax.toFixed(2));
+                console.log("Tax Rate            : " + (taxPercentage * 100) + "%");
+                console.log("Tax Amount          : Rs. " + taxAmount.toFixed(2));
+                console.log("-----------------------------------------");
+                console.log("Net Final Salary    : Rs. " + finalSalary.toFixed(2));
+
             }
 
-            // finalSalary
-            finalSalary = grossSalary - taxAmount;
-
-            console.log("Basic Salary        : Rs. " + basicSalary);
-            console.log("Overtime Hours      : " + overTimeHours);
-            console.log("Overtime Payment    : Rs. " + overTimePayment);
-            console.log("Allowance           : Rs. " + allowance);
-            console.log("Gross Salary        : Rs. " + grossSalary);
-            console.log("Tax Amount          : Rs. " + taxAmount);
-            console.log("-----------------------------------------");
-            console.log("Net Final Salary    : Rs. " + finalSalary);
         }
         else {
-            console.log("Employee Category   : " + employeeCategory);
-            console.log("Status              : Only Permanent employees get allowances and overtime payment.");
+            console.log("Status              : Invalid salary or overtime hours");
         }
+
         console.log("-----------------------------------------");
+
+
     </script>
 </body>
 
